@@ -1,0 +1,114 @@
+1
+a) netocno
+b) netocno
+c) netocno potprograma???
+d) netocno
+e) netocno moguce je i bez da se tak dela
+f) tocno
+g) netocno
+h) tocno
+
+2 program1 | program2
+a) povezani s pipe, 1 pise a 2 cita
+h) os stvara pipeline
+
+3 na std_in
+close(int STD_IN)
+dup(fd[CITANJE])
+cita iz std_in, on ce citati iz pipelinea
+
+4
+p1,p2,p3
+t1:
+c1 = 112
+c2 = 107
+c3 = 120
+
+ci = logicki sat procesa pi
+
+lampartov protokol
+
+p1 i p3 u isto vrijeme zele u K.O.,a p2 se vec nalazi u K.O.
+
+u trenutku t3 > t1 p1 ulazi u K.O.
+
+a) skica od t1 do t3
+p1: salji zahtjev(1, 112) -> p2,p3 | citaj zahtjev(3, 120) -> odgovori p3 | citaj odgovor p2, odgovor p3 | citaj izlazak p2 -> K.O. (t3)
+p2: K.O., citaj zahtjev(1, 112) i zahtjev(3, 120) -> odgovor p1, odgovori p3 | izlazak iz K.O. -> salji izlazak p1 i p3
+p3: salji zahtjev(3, 120) -> p1,p2 | citaj zahtjev(1, 112) -> odgovori p1 | citaj odgovor p1, odgovor p2 | cekaj jer p1 ima prioritet (112 < 120)
+
+b) t1 < t2 < t3; c2 = 121 ili 122
+
+c) u t3; bilo koja moguca kombinacija; c1 = 124, c2 = 121, c3 = 124
+
+d) vrstu i broj poruka u intervalu (t1, t3)
+p1: primio 1 zahtjev, 2 odgovora, 1 izlazak; poslao 2 zahtjev, 1 odgovor
+p2: primio 2 zahtjeva; poslao 2 odgovora, 2 izlaska
+p3: primio 1 zahtjev, 2 odgovora, 1 izlazak; poslao 2 zahtjeva, 1 odgovor
+
+
+5
+a
+za svaki ulaz, 2(N-1), N=5 pa 8
+svaki od procesa ude 2i puta:
+2+4+6+8+10=30 -> 30 * 8 = 240 poruka
+
+b
+poslao je:
+  6 * (N - 1) = 6 * 4 = 24 zahtjeva
+  6 * (N - 1) = 24 odgovora
+primio je:
+  6 * (N-1) = 24 odgovora na svoje zahtjeve
+  2+4+8+10 = 24 zahtjeva od drugih
+
+6 Zašto se naprave ne koriste izravno iz programa već preko operacijskog sustava? Koji su sve razlozi (implementacijski, sigurnosni)?
+
+Lakse je da se OS brine o tome (to je njegova svrha), u njemu je i lakse ugraditi sigurnosnu provjeru da programi ne rade nesto zlonamjerno.
+- ocito, user mode access, programi ne znaju kaj tocno naprave rade pa je bolje preko os poziva
+
+
+7 Napravama se (u modernom računalu, preko pristupnih sklopova ili upravljača) pristupa korištenjem adresa –
+kao da se pristupa i memorijskim lokacijama. Međutim, procesor ne razlikuje memorijske lokacije od lokacija
+pristupnih sklopova – koristi ih na jednaki način. Koji se problemi zbog toga mogu pojaviti i kako ih riješiti?
+
+Procesor/kompajler mijenja redoslijed pristupa memoriji da bi optimizirao program. 
+Naprava to ne zeli zbog x/y/z razloga, pa bi onda to promjenilo ocekivano ponasanje naprave.
+Driveri koriste keyword volatile koja to preventira.
+
+
+8 Kružni međuspremnik je najčešće korišten pri komunikaciji s napravama. Međutim, njegovo korištenje
+zahtjeva operacije modula (npr. ULAZ = (ULAZ + 1) MOD N) te dvije operacije kopiranja ako se prelazi granica
+(npr. kad treba kopirati X podataka, a N-ULAZ < X). Kako se efikasno rješavaju ti problemi (bez korištenja
+operacije modula i samo s jednim kopiranjem)?
+
+Pomocu virtualne memorije. Stvori se virtualna stranica koja pokazuje na istu fizicku memoriju.
+
+
+9 Kod serijskih veza (npr. USB, PCI-e, SATA) komunikacija u jednom smjeru se izvodi samo kroz jedan vodič.
+Kako se preko tog vodiča sinkroniziraju strane te kako se ostvaruje provjera ispravnosti primljenog? Zašto se
+dodatno koristi i kodiranje, npr. za 8 bita informacije se šalje 10 bita preko žice?
+
+Ostvaruju sinkronizaciju s sinkronizacijskim bitovima i s kodiranjem signala - clock je embeddani u signal te imamo sync preamble 
+Ekstra bitovi: zbog sinkronizacije satova i paritet crc provjera ispravnosti
+
+
+10 Naprave se u jezgri Linuxa dijele u tri klase. Koje? Navesti primjer naprava za svaku klasu
+
+Znakovne - tipkovnica, mis, tty
+Blokovkse - disk, ssd
+Network - eth0, wlan0
+
+
+11 Koje se funkcije smiju, a koje se ne smiju koristiti u jezgrinim funkcijama pozvanim mehanizmom
+sklopovskog prekida, a koje mehanizmom programskog prekida (iz programa)?
+
+Hardware interrupt: nema sleep()/blokiranja -> semafori, mutex, i slicno. dozvoljene su atomic operacije, scheduling, wake_up...
+
+Software interrupt: sleep()/blokiranje dozvoljeno i sve ostalo gore navedeno
+
+
+12 Upravljački programi se učitavaju u jezgru Linuxa kao moduli. Koje sve funkcije treba ostvariti u modulu, ako
+se radi o ulaznoj napravi koja daje podatke procesima?
+
+open/release, read
+

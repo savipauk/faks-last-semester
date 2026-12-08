@@ -1,0 +1,57 @@
+1
+a yes but actually no
+b tocno
+c netocno
+d netocno
+e netocno
+f tocno
+g tocno
+h netocno
+
+2
+A D
+
+3
+A E
+D; A E; C
+
+4
+t1
+c1=27
+c2=41
+c3=40
+
+t1: p3 -> K.O.; p2 vec u K.O.
+
+a)
+p1: citaj zahtjev(3, 40) -> ignoriraj -> odgovori p3 (sve u t1)
+p2: (K.O.) citaj zahtjev (3, 40) -> defer zahtjev | izlazi iz K.O. -> odgovori deferred p3
+p3: zahtjev(3, 40) -> p1,p2 | odgovor od p1 | odgovor od p2 -> ulazi u K.O. (t2)
+
+b)
+zahtjev(3, 40)
+
+c)
+c1=41
+c2=42
+c3=40
+
+d)
+p1 prima 1, salje 1
+p2 prima 1, salje 1
+p3 prima 2, salje 2
+
+5 
+3(N-1)
+a)
+1+2+3+4+5 = 15 -> 15*3*4 = 180
+
+b)
+p1 prima 4 odg, 14 zahtjeva, 14 izlaska = 32; salje 4 zahtjeva, 4 izlaska, 14 odgovora = 22
+p2 prima 8 odg, 13 zahtjeva, 13 izlaska = 34; salje 8 zathjeva, 8 izlaska, 13 odgovora = 29
+p3 prima 12 odg, 12 zahtjeva, 12 izlaska = 36; salje 12 zahtjeva, 12 izlaska, 12 odgovora = 36;
+p4 prima 16 odg, 11 zahtjeva, 11 izlaska = 38; salje 16 zahtjeva, 16 izlaska, 11 odgovora = 43;
+p5 prima 20 odg, 10 zahtjeva, 10 izlaska = 40; salje 20 zahtjeva, 20 izlaska, 10 odgovora = 50;
+
+
+
