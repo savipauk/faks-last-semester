@@ -1,0 +1,266 @@
+=== System 1: underloaded, early finish is penalised (C < t1) ===
+  task     T    C    t1    t2    t3    w
+  T1      50    5    20    30    40    3
+  T2     100   10    40    60    80    5
+  T3      40    8     0    20    20    8
+  CPU load U = 0.40, releases for 200 ms
+
+Schedule:
+  [   0-   8)  T3 (released 0)
+  t=   8       T3 (released 0) finished, t=8, k=1.00, utility 8.00
+  [   8-  12)  T1 (released 0)
+  [  12-  19)  T2 (released 0)
+  [  19-  20)  T1 (released 0)
+  t=  20       T1 (released 0) finished, t=20, k=1.00, utility 3.00
+  [  20-  22)  T2 (released 0)
+  [  22-  39)  idle
+  [  39-  40)  T2 (released 0)
+  t=  40       T2 (released 0) finished, t=40, k=1.00, utility 5.00
+  [  40-  48)  T3 (released 40)
+  t=  48       T3 (released 40) finished, t=8, k=1.00, utility 8.00
+  [  48-  50)  idle
+  [  50-  54)  T1 (released 50)
+  [  54-  69)  idle
+  [  69-  70)  T1 (released 50)
+  t=  70       T1 (released 50) finished, t=20, k=1.00, utility 3.00
+  [  70-  80)  idle
+  [  80-  88)  T3 (released 80)
+  t=  88       T3 (released 80) finished, t=8, k=1.00, utility 8.00
+  [  88- 100)  idle
+  [ 100- 104)  T1 (released 100)
+  [ 104- 113)  T2 (released 100)
+  [ 113- 119)  idle
+  [ 119- 120)  T1 (released 100)
+  t= 120       T1 (released 100) finished, t=20, k=1.00, utility 3.00
+  [ 120- 128)  T3 (released 120)
+  t= 128       T3 (released 120) finished, t=8, k=1.00, utility 8.00
+  [ 128- 139)  idle
+  [ 139- 140)  T2 (released 100)
+  t= 140       T2 (released 100) finished, t=40, k=1.00, utility 5.00
+  [ 140- 150)  idle
+  [ 150- 154)  T1 (released 150)
+  [ 154- 160)  idle
+  [ 160- 168)  T3 (released 160)
+  t= 168       T3 (released 160) finished, t=8, k=1.00, utility 8.00
+  [ 168- 169)  idle
+  [ 169- 170)  T1 (released 150)
+  t= 170       T1 (released 150) finished, t=20, k=1.00, utility 3.00
+
+  task  released  finished  dropped  utility / max
+  T1           4         4        0    12.00 / 12
+  T2           2         2        0    10.00 / 10
+  T3           5         5        0    40.00 / 40
+  total utility: 62.00 / 62 (100.0%)
+  baseline (highest weight first): 50.25, this algorithm: 62.00
+
+=== System 2: overload inside one window (80 ms of work wanted by t=50) ===
+  task     T    C    t1    t2    t3    w
+  T1     100   30    30    40    50    5
+  T2     100   20    25    50    55   10
+  T3     100   30     0    50    50   20
+  CPU load U = 0.80, releases for 300 ms
+
+Schedule:
+  [   0-  20)  T3 (released 0)
+  t=  20       T1 (released 0) DROPPED, 30 ms of work left
+  [  20-  30)  T3 (released 0)
+  t=  30       T3 (released 0) finished, t=30, k=1.00, utility 20.00
+  [  30-  50)  T2 (released 0)
+  t=  50       T2 (released 0) finished, t=50, k=1.00, utility 10.00
+  [  50- 100)  idle
+  [ 100- 120)  T3 (released 100)
+  t= 120       T1 (released 100) DROPPED, 30 ms of work left
+  [ 120- 130)  T3 (released 100)
+  t= 130       T3 (released 100) finished, t=30, k=1.00, utility 20.00
+  [ 130- 150)  T2 (released 100)
+  t= 150       T2 (released 100) finished, t=50, k=1.00, utility 10.00
+  [ 150- 200)  idle
+  [ 200- 220)  T3 (released 200)
+  t= 220       T1 (released 200) DROPPED, 30 ms of work left
+  [ 220- 230)  T3 (released 200)
+  t= 230       T3 (released 200) finished, t=30, k=1.00, utility 20.00
+  [ 230- 250)  T2 (released 200)
+  t= 250       T2 (released 200) finished, t=50, k=1.00, utility 10.00
+
+  task  released  finished  dropped  utility / max
+  T1           3         0        3     0.00 / 15
+  T2           3         3        0    30.00 / 30
+  T3           3         3        0    60.00 / 60
+  total utility: 90.00 / 105 (85.7%)
+  baseline (highest weight first): 90.00, this algorithm: 90.00
+
+=== System 3: mixed periods, strict task + long tail (t3 > T), U > 1 ===
+  task     T    C    t1    t2    t3    w
+  T1      20    6     0    10    10   10
+  T2      50   20    10    25   100    6
+  T3      70   25    30    45    60    8
+  CPU load U = 1.06, releases for 700 ms
+
+Schedule:
+  [   0-   6)  T1 (released 0)
+  t=   6       T1 (released 0) finished, t=6, k=1.00, utility 10.00
+  [   6-  20)  T3 (released 0)
+  [  20-  26)  T1 (released 20)
+  t=  26       T1 (released 20) finished, t=6, k=1.00, utility 10.00
+  [  26-  37)  T3 (released 0)
+  t=  37       T3 (released 0) finished, t=37, k=1.00, utility 8.00
+  [  37-  40)  T2 (released 0)
+  [  40-  46)  T1 (released 40)
+  t=  46       T1 (released 40) finished, t=6, k=1.00, utility 10.00
+  [  46-  50)  T2 (released 0)
+  [  50-  60)  T2 (released 50)
+  [  60-  66)  T1 (released 60)
+  t=  66       T1 (released 60) finished, t=6, k=1.00, utility 10.00
+  [  66-  70)  T2 (released 50)
+  [  70-  80)  T3 (released 70)
+  [  80-  86)  T1 (released 80)
+  t=  86       T1 (released 80) finished, t=6, k=1.00, utility 10.00
+  [  86-  87)  T3 (released 70)
+  t=  87       T2 (released 0) DROPPED, 13 ms of work left
+  [  87- 100)  T3 (released 70)
+  [ 100- 106)  T1 (released 100)
+  t= 106       T1 (released 100) finished, t=6, k=1.00, utility 10.00
+  [ 106- 107)  T3 (released 70)
+  t= 107       T3 (released 70) finished, t=37, k=1.00, utility 8.00
+  [ 107- 113)  T2 (released 50)
+  t= 113       T2 (released 50) finished, t=63, k=0.49, utility 2.96
+  [ 113- 120)  T2 (released 100)
+  [ 120- 126)  T1 (released 120)
+  t= 126       T1 (released 120) finished, t=6, k=1.00, utility 10.00
+  [ 126- 139)  T2 (released 100)
+  t= 139       T2 (released 100) finished, t=39, k=0.81, utility 4.88
+  [ 139- 140)  idle
+  [ 140- 146)  T1 (released 140)
+  t= 146       T1 (released 140) finished, t=6, k=1.00, utility 10.00
+  [ 146- 160)  T3 (released 140)
+  [ 160- 166)  T1 (released 160)
+  t= 166       T1 (released 160) finished, t=6, k=1.00, utility 10.00
+  [ 166- 177)  T3 (released 140)
+  t= 177       T3 (released 140) finished, t=37, k=1.00, utility 8.00
+  [ 177- 180)  T2 (released 150)
+  [ 180- 186)  T1 (released 180)
+  t= 186       T1 (released 180) finished, t=6, k=1.00, utility 10.00
+  [ 186- 200)  T2 (released 150)
+  [ 200- 206)  T1 (released 200)
+  t= 206       T1 (released 200) finished, t=6, k=1.00, utility 10.00
+  [ 206- 209)  T2 (released 150)
+  t= 209       T2 (released 150) finished, t=59, k=0.55, utility 3.28
+  [ 209- 210)  T2 (released 200)
+  [ 210- 220)  T3 (released 210)
+  [ 220- 226)  T1 (released 220)
+  t= 226       T1 (released 220) finished, t=6, k=1.00, utility 10.00
+  [ 226- 240)  T3 (released 210)
+  [ 240- 246)  T1 (released 240)
+  t= 246       T1 (released 240) finished, t=6, k=1.00, utility 10.00
+  [ 246- 247)  T3 (released 210)
+  t= 247       T3 (released 210) finished, t=37, k=1.00, utility 8.00
+  [ 247- 250)  T2 (released 200)
+  [ 250- 260)  T2 (released 250)
+  [ 260- 266)  T1 (released 260)
+  t= 266       T1 (released 260) finished, t=6, k=1.00, utility 10.00
+  [ 266- 276)  T2 (released 250)
+  t= 276       T2 (released 250) finished, t=26, k=0.99, utility 5.92
+  [ 276- 280)  T2 (released 200)
+  [ 280- 286)  T1 (released 280)
+  t= 286       T1 (released 280) finished, t=6, k=1.00, utility 10.00
+  [ 286- 288)  T3 (released 280)
+  t= 288       T2 (released 200) DROPPED, 12 ms of work left
+  [ 288- 300)  T3 (released 280)
+  [ 300- 306)  T1 (released 300)
+  t= 306       T1 (released 300) finished, t=6, k=1.00, utility 10.00
+  [ 306- 317)  T3 (released 280)
+  t= 317       T3 (released 280) finished, t=37, k=1.00, utility 8.00
+  [ 317- 320)  T2 (released 300)
+  [ 320- 326)  T1 (released 320)
+  t= 326       T1 (released 320) finished, t=6, k=1.00, utility 10.00
+  [ 326- 340)  T2 (released 300)
+  [ 340- 346)  T1 (released 340)
+  t= 346       T1 (released 340) finished, t=6, k=1.00, utility 10.00
+  [ 346- 349)  T2 (released 300)
+  t= 349       T2 (released 300) finished, t=49, k=0.68, utility 4.08
+  [ 349- 350)  idle
+  [ 350- 360)  T2 (released 350)
+  [ 360- 366)  T1 (released 360)
+  t= 366       T1 (released 360) finished, t=6, k=1.00, utility 10.00
+  [ 366- 380)  T3 (released 350)
+  [ 380- 386)  T1 (released 380)
+  t= 386       T1 (released 380) finished, t=6, k=1.00, utility 10.00
+  [ 386- 397)  T3 (released 350)
+  t= 397       T3 (released 350) finished, t=47, k=0.87, utility 6.93
+  [ 397- 400)  T2 (released 350)
+  [ 400- 406)  T1 (released 400)
+  t= 406       T1 (released 400) finished, t=6, k=1.00, utility 10.00
+  [ 406- 413)  T2 (released 350)
+  t= 413       T2 (released 350) finished, t=63, k=0.49, utility 2.96
+  [ 413- 420)  T2 (released 400)
+  [ 420- 426)  T1 (released 420)
+  t= 426       T1 (released 420) finished, t=6, k=1.00, utility 10.00
+  [ 426- 440)  T3 (released 420)
+  [ 440- 446)  T1 (released 440)
+  t= 446       T1 (released 440) finished, t=6, k=1.00, utility 10.00
+  [ 446- 457)  T3 (released 420)
+  t= 457       T3 (released 420) finished, t=37, k=1.00, utility 8.00
+  [ 457- 460)  T2 (released 450)
+  [ 460- 466)  T1 (released 460)
+  t= 466       T1 (released 460) finished, t=6, k=1.00, utility 10.00
+  [ 466- 480)  T2 (released 450)
+  [ 480- 486)  T1 (released 480)
+  t= 486       T1 (released 480) finished, t=6, k=1.00, utility 10.00
+  [ 486- 487)  T2 (released 450)
+  t= 487       T2 (released 400) DROPPED, 13 ms of work left
+  [ 487- 489)  T2 (released 450)
+  t= 489       T2 (released 450) finished, t=39, k=0.81, utility 4.88
+  [ 489- 490)  idle
+  [ 490- 500)  T3 (released 490)
+  [ 500- 506)  T1 (released 500)
+  t= 506       T1 (released 500) finished, t=6, k=1.00, utility 10.00
+  [ 506- 520)  T3 (released 490)
+  [ 520- 526)  T1 (released 520)
+  t= 526       T1 (released 520) finished, t=6, k=1.00, utility 10.00
+  [ 526- 527)  T3 (released 490)
+  t= 527       T3 (released 490) finished, t=37, k=1.00, utility 8.00
+  [ 527- 540)  T2 (released 500)
+  [ 540- 546)  T1 (released 540)
+  t= 546       T1 (released 540) finished, t=6, k=1.00, utility 10.00
+  [ 546- 550)  T2 (released 500)
+  [ 550- 560)  T2 (released 550)
+  [ 560- 566)  T1 (released 560)
+  t= 566       T1 (released 560) finished, t=6, k=1.00, utility 10.00
+  [ 566- 580)  T3 (released 560)
+  [ 580- 586)  T1 (released 580)
+  t= 586       T1 (released 580) finished, t=6, k=1.00, utility 10.00
+  [ 586- 597)  T3 (released 560)
+  t= 597       T3 (released 560) finished, t=37, k=1.00, utility 8.00
+  t= 597       T2 (released 500) DROPPED, 3 ms of work left
+  [ 597- 600)  T2 (released 550)
+  [ 600- 606)  T1 (released 600)
+  t= 606       T1 (released 600) finished, t=6, k=1.00, utility 10.00
+  [ 606- 613)  T2 (released 550)
+  t= 613       T2 (released 550) finished, t=63, k=0.49, utility 2.96
+  [ 613- 620)  T2 (released 600)
+  [ 620- 626)  T1 (released 620)
+  t= 626       T1 (released 620) finished, t=6, k=1.00, utility 10.00
+  [ 626- 630)  T2 (released 600)
+  [ 630- 640)  T3 (released 630)
+  [ 640- 646)  T1 (released 640)
+  t= 646       T1 (released 640) finished, t=6, k=1.00, utility 10.00
+  [ 646- 660)  T3 (released 630)
+  [ 660- 666)  T1 (released 660)
+  t= 666       T1 (released 660) finished, t=6, k=1.00, utility 10.00
+  [ 666- 667)  T3 (released 630)
+  t= 667       T3 (released 630) finished, t=37, k=1.00, utility 8.00
+  [ 667- 680)  T2 (released 650)
+  [ 680- 686)  T1 (released 680)
+  t= 686       T1 (released 680) finished, t=6, k=1.00, utility 10.00
+  [ 686- 691)  T2 (released 650)
+  t= 691       T2 (released 600) DROPPED, 9 ms of work left
+  [ 691- 693)  T2 (released 650)
+  t= 693       T2 (released 650) finished, t=43, k=0.76, utility 4.56
+
+  task  released  finished  dropped  utility / max
+  T1          35        35        0   350.00 / 350
+  T2          14         9        5    36.48 / 84
+  T3          10        10        0    78.93 / 80
+  total utility: 465.41 / 514 (90.5%)
+  baseline (highest weight first): 443.92, this algorithm: 465.41
+

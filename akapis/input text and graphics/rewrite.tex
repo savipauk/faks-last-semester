@@ -1,0 +1,181 @@
+\documentclass[conference,a4paper]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\hyphenation{outlines}
+\begin{document}
+
+\title{QoE Assessment of FPV Drone Control\\in a Cloud Gaming Based Simulation}
+
+\author{\IEEEauthorblockN{Matko Silic, Mirko Suznjevic, and Lea Skorin-Kapov}
+\IEEEauthorblockA{University of Zagreb, Faculty of Electrical Engineering and Computing, Zagreb, Croatia\\
+\{matko.silic, mirko.suznjevic, lea.skorin-kapov\}@fer.hr}
+}
+
+\IEEEpubid{\makebox[\columnwidth]{978-1-6654-3589-5/21/\$31.00~\copyright2021 IEEE\hfill}\hspace{\columnsep}\makebox[\columnwidth]{ }}
+
+\maketitle
+
+\begin{abstract}
+The technology of Unmanned Aerial Vehicles (UAVs), or simply drones, has gained much attention over the past two decades, with a rapid decrease in cost and increase in potential applications such as surveillance, journalism, agriculture, film-making, entertainment, etc. With the growth in the popularity of First-person view (FPV) drone piloting comes the challenge of transmitting control information and streaming video at very low latencies to enable proper real-time control. Due to strict latency requirements, FPV technology stagnated, with analog video transmission currently representing the most common implementation. In this paper, we present our preliminary research directed towards developing a digital alternative to this technology. We report on a user study designed to assess the Quality of Experience (QoE) of an FPV system coupled with a cloud-based drone flight simulator, with the focus being on video quality in ideal network conditions. Obtained results show that video encoding parameters have a significant impact on user perceived QoE. Furthermore, our findings highlight the relevance of simulator sickness in this kind of system.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Quality of Experience, Unmanned Aerial Vehicles, FPV, Cloud Gaming, Video Streaming, Remote Reality
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+First-person view (FPV) is a method of controlling a radio-controlled (RC) vehicle from the driver's or pilot's viewpoint. Commonly, FPV-based control is used to pilot a type of unmanned aerial vehicle (UAV) such as a drone. As drones equipped with cameras have become increasingly popular among consumers \cite{wang2016skyeyes}, technologies enabling FPV control have gained broader interest. FPV offers an immersive flight experience by allowing the user to control a drone using a live video feed, whereby the video signal is transmitted from the drone's camera to a head-mounted display (HMD), i.e., FPV goggles.
+
+One of this technology's critical requirements is to enable high-speed video signal transmission from the transmitting side to the receiving side. Video signal latency is very important in all remote-controlled \cite{brunnstrom2020latency}, or autonomous vehicles \cite{ji2017introduction} due to the basic functionality and ability of safe control of such systems. Although systems that support very low latency already exist, the bandwidth requirement for high video quality in these systems makes them unusable in the context of currently deployed wireless network infrastructures on a global scale, requiring customized protocols and optimizations \cite{chan2018progress}. Current technologies used for the transmission of video signals for FPV are primarily based on analog systems \cite{kovavcevic2017high}. This technology meets the criteria of transmission speed, providing latency that ranges between 17-40 ms as noted in \cite{kovavcevic2017high}, but at the cost of much lower quality.
+
+Our research on this topic is directed towards developing a system based exclusively on digital technology, i.e., the digital video signal is encoded on the transmitting side in a format that is suitable for network transmission to the receiving side via IP-based wireless networks. Introducing digital transmission technology and the use of wireless networks (e.g., 4G, 5G) would enable higher quality video and support a much greater range compared to analog transmission. In addition to the FPV technology market, of further interest are telepresence technologies~\cite{jahromi2020you}~\cite{dima2019view} or, as we refer to in this particular case, remote reality (RR)~\cite{aykut2017stereoscopic}. We define RR as a technology that, through the appropriate network infrastructure, enables an immersive experience of a remote real environment in real-time with latency low enough to enable an interactive experience in very dynamic scenarios. Currently, due to network delays, remote reality applications are not widespread in use. However, with the ongoing roll-out of 5G networks, this technology is becoming more applicable~\cite{orlosky2017virtual}.
+
+Given variable network conditions commonly observed in wireless and mobile networks (e.g., bandwidth availability, delay, packet loss, etc.), there is a need for algorithms that dynamically adjust the video encoder parameters to the network state. Because of the specific characteristics corresponding to real-time remote vehicle control, which differentiate such use cases from general-purpose remote control (e.g., very high speed of drones involved, analog video transmission being the ``de facto'' standard, etc.), there is a need for the development of specific Quality of Experience (QoE) models~\cite{nightingale20185g}. Developed QoE models may then serve as input for building an appropriate optimization algorithm that maximizes end-user QoE by adjusting video encoder parameters depending on the wireless network conditions and other parameters.
+
+Working towards the goal of developing relevant QoE models, in this paper, we report on a user study designed to assess QoE while using an FPV drone flight simulator, with the focus being on perceived video quality in ideal network conditions (low video and control latency, no packet loss). To simulate a remote environment, we set up a laboratory prototype by combining a cloud-gaming platform (Steam Remote Play) with a drone flight simulator (Orqa FPV.SkyDive). This way, we enable a safe and simple environment for conducting subjective tests while enabling control over the network conditions and video coding parameters. In this paper, we present the results of this study, observing the overall and video QoE changes. Furthermore, we examine the intensity of simulator sickness symptoms experienced by the users, as such symptoms are a common problem in FPV drone piloting~\cite{wu2017fly}.
+
+The rest of this paper is organized as follows. In Section \ref{sec:related}, we give a brief overview of related studies. Section \ref{sec:methodology} outlines the methodology used for conducting subjective studies. Obtained results are presented and analyzed in Section \ref{sec:results}, while Section \ref{sec:conclusions} provides concluding remarks and directions for future work.
+
+\section{Related Work}\label{sec:related}
+
+At its core, our QoE assessment study revolves around a cloud gaming system, but with the addition of a different output display - FPV goggles. Therefore, we briefly present works related to QoE evaluation for cloud gaming and a subset of work related to simulations for controlling vehicles, focusing on motion sickness.
+Zadtootagha et al.~\cite{zadtootaghaj2018modeling} explored the effects of temporal and spatial video compression on QoE in cloud gaming. Based on subjective tests, they conclude that it is necessary to select a proper frame rate for video encoding in light of limited bandwidth availability, given that higher frame rates with a fixed bitrate increase video blockiness and degrade the user QoE. Similar conclusions were drawn by Slivar et al.~\cite{slivar2016cloud}. By investigating the relationship between system parameters and perceived QoE, they concluded that there is no linear relation between frame rate and QoE, meaning that in some cases, it is better to deliver a lower frame rate and increase graphics quality. Furthermore, they infer that game type needs to be considered when assessing cloud gaming QoE, as well as the user's previous gaming experience.
+
+Brunnstr{\"o}m et al.~\cite{brunnstrom2020latency} studied the effects of latency on QoE utilizing a VR simulator of a forestry crane used for loading logs onto a truck. They concluded that added latency (0-30 ms, with the baseline being about 25 ms) in the display update had substantial effects on perceived quality. Added delay on controls showed a strong impact in responsiveness quality only at 800 ms of added delay. Additionally, the display latency strongly influenced simulator sickness symptoms, causing some participants to drop out of their study.
+
+Simulator sickness can significantly influence QoE as reported in~\cite{brunnstrom2020latency} but may not be as common as expected. Smolyanskiy~\cite{smolyanskiy2017stereoscopic}, and Kim et al.~\cite{kim2020aerial} reported only slight simulator sickness symptoms in their studies. As noted by Wu in~\cite{wu2017fly}, factors that commonly cause motion sickness in the context of FPV activities include the conflict between the user's physical body movement and the movement displayed to the user, as well as low latency and jitter.
+
+Li et al.~\cite{li2018modeling} modeled QoE for 360 VR video streaming over wireless networks, showing that QoE scores are influenced mainly by the user and network condition. Additionally, they devised models that can help determine partitioning and encoding of the 360 video. In general, concerning video resolution changes, Asan et al.~\cite{asan2017impact} observed the impact of resolution changes on QoE. Their system allowed them to predict the effect of a specific resolution switch with regards to MOS degradation. Furthermore, they observed a strong impact of content characteristics on the perceived quality.
+
+While previous work has studied the impact of video encoding parameters on QoE in various services, ranging from interactive cloud gaming, remote vehicle control to omnidirectional video streaming in VR, this paper provides novel insights for encoding requirements for highly interactive FPV-based drone piloting.
+
+\section{Methodology}\label{sec:methodology}
+
+\subsection{Experimental design}
+
+Drone flight simulators are usually used by pilots for training and entertainment~\cite{mairaj2019application}. We devised a laboratory setup employing a cloud gaming system in a local area network to eliminate any effects of poor network conditions. In this study, we focus solely on manipulating the video encoding parameters of the video stream to observe their impact on QoE. Based on related work~\cite{slivar2016cloud}~\cite{zadtootaghaj2018modeling}, we manipulate resolution, frame rate, and bitrate. The addition of FPV goggles changes the perception of the displayed video stream and therefore differentiates the perspective with respect to devices used in cloud gaming QoE studies (PCs, tablets, smartphones). Moreover, using FPV goggles leads to the increased possibility of developing simulator sickness symptoms, which we aim to assess.
+
+\subsection{System and Setup}
+
+For the drone flight simulator, we used Orqa FPV.SkyDive\footnote{https://skydive.orqafpv.com/}, a free simulator available on the Steam\footnote{https://store.steampowered.com/} platform. It offers drone physics optimized for a realistic flying experience and easy integration with almost any controller. The simulator contains three different environments to fly in, of which we chose the "construction arena" environment, shown in Fig.~\ref{fig:construction_arena}, because of its variety of assets and graphical content.
+
+To simulate real-time video transmission, we utilize a cloud gaming system, in this case, Steam's Remote Play\footnote{https://store.steampowered.com/remoteplay} feature, which allows games to be launched on one computer while being played from other devices connected to Steam. Steam allows advanced manipulation of video encoding parameters and video stream settings through its developer console. Two computers were used in the study, one as a host and the other one as a client. The procedure was conducted in a local network under controlled laboratory conditions, as portrayed in Fig.~\ref{fig:lab_setup}. Through Steam's diagnostic statistics, we determined that video latency varied between 14 and 34 ms with an average of 25 ms, with 0\% packet loss and less than 1 ms control latency. Even though the video stream and user commands travel only through the local network, both computers required an Internet connection to authorize and signal the Steam client software to start the stream. The client computer had FPV goggles as an additional display output. The FPV goggles we used are Orqa's FPV.One\footnote{https://orqafpv.com/fpvone}. These goggles provide an adjustable viewing angle between 44\textdegree and 33\textdegree, an adjustable aspect ratio with a display resolution of 1280x960 pixels, and a refresh rate of 60 Hz. The OLED screens are Sony 0.5'' panels, providing sharp images that do not require backlight\footnote{https://dronenodes.com/orqa-fpv-one-goggles-review/}. It should be noted that the goggles do not possess tracking, so turning the head does not control the motion of the virtual camera (the image remains stationary), which may have been the cause of some motion sickness problems for the test participants. For input of user commands, we used an NVIDIA Shield Controller, as it was suitable for this simulator because of its two analog sticks.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\columnwidth]{img/construction_site.jpg}
+\vspace{-1mm}
+\caption{"Construction arena" environment in the simulator}
+\label{fig:construction_arena}
+\end{figure}
+
+\begin{figure}[b]
+\centering
+\includegraphics[width=0.8\columnwidth]{img/lab_setup.png}
+\vspace{-3mm}
+\caption{Laboratory setup}
+\label{fig:lab_setup}
+\end{figure}
+
+\subsection{Procedure}
+
+Since the study was conducted during the COVID-19 global pandemic, the procedure adhered to epidemiological measures active at the time, including disinfection of equipment, disposable sterilized covers for goggles, use of masks, etc. Testing began with participants providing written consent for collecting data and a statement that they had no flu-like symptoms in the past 14 days. Further, participants were instructed to fill out a questionnaire about their demographic information (name, age, and gender), experience with virtual systems, and experience with piloting drones.
+
+At the beginning of the test, participants were first familiarized with the procedure, presented with the simulator and the controller, and then given a 10-minute window to familiarize themselves with the flight simulator controls by freely flying in the "Construction arena" environment using a computer monitor as an output display. After that, the participants were asked to put on the FPV goggles and begin with scenario testing. A total of 18 different test scenarios were tested and rated by each participant. Video encoder parameters were manipulated as follows: resolution between 3 levels (1280x960 px, 800x600 px, and 400x300 px), frame rate (frames per second, fps) between 2 levels (60 and 30 fps), and bitrate between 3 levels (8 Mbps, 3 Mbps, and 1 Mbps). When combined, this resulted in a total of 18 scenarios. Participants were instructed to fly for 90 seconds in each scenario freely. After finishing each test scenario, the participants were instructed to report \textit{overall QoE}, \textit{perceived fluidity of the virtual world}, and \textit{perceived graphics quality}, on a standard 5 point Absolute Category Rating (ACR) scale~\cite{itu1999subjective}. For the first two scenarios, the participants tested the worst-case scenario (400x300, 30 fps, 1 Mbps) and the best-case scenario (1280x960, 60 fps, 8 Mbps) to serve as a reference for evaluating all other scenarios. The remaining 16 scenarios were randomized to avoid ordering effects. Upon finishing the testing, the participants took off the goggles and were instructed to fill out a Simulator Sickness Questionnaire (SSQ), specified according to Balk et al.~\cite{balk2013simulator}. The whole procedure lasted between 45-60 min per participant.
+
+\subsection{Participants}
+
+A total of 16 subjects (10 male and 6 female) participated in the study, of which 14 were successful and 2 unsuccessful. The unsuccessful subjects dropped out of the test because of intense motion sickness symptoms (primarily nausea). Participants were aged 20-41, with the median age of 22. Regarding prior experience with both virtual systems and drone piloting, subjects were categorized based on self-reported experience on three levels: no prior experience, some prior experience, and significant prior experience. Significant prior experience level was explained to participants as daily or weekly use of virtual systems or drone piloting. The distribution of participant experience level is given in Table~\ref{tab:experience}.
+
+\begin{table}[htbp]
+\caption{No. of participants with self-reported prior experience levels}
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+ & Drone piloting & Virtual system use \\
+\hline
+No experience & 14 & 2 \\
+\hline
+Some experience & 1 & 4 \\
+\hline
+Significant experience & 1 & 10 \\
+\hline
+\end{tabular}
+\label{tab:experience}
+\end{center}
+\end{table}
+
+\section{Results}\label{sec:results}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{img/mos.png}
+\vspace{-6mm}
+\caption{Subjective ratings of overall QoE, fluidity, and graphics quality, respectively (95\% CI shown).}
+\label{fig:mos}
+\end{figure*}
+
+\subsection{Quality scores}
+
+Reported results include only the data of 14 successful participants, while data corresponding to subjects that dropped out of the study was not considered. The results of subjective tests for ACR scores of overall QoE, fluidity of the virtual world, and graphics quality are given as mean opinion scores (MOS) in Fig~\ref{fig:mos}. While only MOS scores and 95\% CI are shown, the dataset including all ratings are made freely available to the research community upon request\footnote{https://muexlab.fer.hr/muexlab/research/datasets}.
+We compute a Univariate Analysis of Variance (UNIANOVA) to test the hypothesis of video encoding parameters impacting overall QoE scores. Tests indicate a statistically significant impact of resolution ($F=34.698, p<0.05$), frame rate ($F=5.140, p<0.05$) and bitrate ($F=27.124, p<0.05$) on overall QoE. We observe the same statistically significant impacts of encoding parameters on fluidity and graphics quality. The only exception occurs in the impact of frame rate on graphics quality. Here UNIANOVA does not show a statistically significant impact ($F=0.657, p=0.42$). This may be due to test participants focusing on coding artifacts such blockiness or blur when evaluating the graphic quality scale. Despite that fact, most of the MOS scores presented are in line with expectations in terms of higher resolution and frame rate resulting in better perceived quality. We observe exceptions occurring at low bitrates. Namely, at 1 Mbps, we notice a significant decrease in overall QoE and graphics quality, as the resolution and frame rate were increased. This can be attributed to the fact that such a low bitrate is insufficient in preserving video quality for higher resolutions. Additionally, this means that manipulation of resolution and frame rate can be utilized to increase QoE scores. That is especially visible for test scenarios with bitrate set to 1 Mbps, where it is clear that lowering the frame rate (with higher resolution) of the stream can achieve better MOS. This is in line with conclusions reported in related work focused on various cloud gaming scenarios~\cite{slivar2016cloud}, and \cite{zadtootaghaj2018modeling}, where findings indicate that in cases of poor network conditions, participants prefer higher graphics quality at the cost of lower virtual world fluidity.
+
+Another conclusion that can be drawn based on the presented graphs is that, according to our study, the optimal resolution with low bitrates (below 3 Mbps) is 800x600 px, as there is again a significant decrease in quality ratings for lower resolutions. In the case of fluidity at 1 Mbps, complementary to the visual similarity, one-way analysis of variance (ANOVA) shows that there is no statistically significant difference between fluidity MOS for different scenarios with a fixed bitrate of 1 Mbps ($F=0.75, p=0.56$) having a fair score ($\overline{x}=3.21, s=0.21$). This score could be explained by the fact that the test procedure was performed in ``ideal'' network conditions (i.e., in a controlled LAN environment); thus, no lag is involved. Further, our results showed that a minimum of 30 fps provides a good basis for drone piloting. However, future studies involving experienced pilots are needed to investigate the generalizability of these findings.
+
+In the case of bitrates set to 3 and 8 Mbps, graphs indicate a more linear decrease in overall QoE and graphics quality scores for lower resolutions and frame rates. In terms of resolution, it is visible that the 400x300 px resolution should be avoided if fair graphics quality is desired, as corresponding ratings for average MOS are below 2.0 ($\overline{x}=1.89, s=0.21$). Setting higher resolutions at 3 Mbps resulted in acceptable ratings, with a MOS of 4.0 ($\overline{x}=4.0, s=0.1$) for overall QoE ratings and fair ($\overline{x}=3.68, s=0.15$) for graphics quality. Despite the similarity of MOS scores at 3 and 8 Mbps across all rated quality aspects visible from the graph, one-way ANOVA tests show a statistically significant difference for overall QoE ($F=15.1, p<0.05$), fluidity ($F=4.89, p<0.05$), and graphics quality ($F=4.23, p<0.05$). This can be interpreted as the significance of higher bitrates giving an edge for higher resolutions and frame rates for the excellent quality level.
+
+In addition to analyzing these scores, Spearman's rank-order correlation was computed to determine the relation between MOS scores of overall QoE, fluidity, and graphics quality. There is a very strong positive correlation between overall QoE and perceived graphics quality ($r_s=0.96, p<0.01$), while the correlation between overall QoE and fluidity ($r_s=0.69, p<0.01$) is not as strong. This supports the claim that graphics quality affects overall QoE more than virtual world fluidity, but it should be taken into account that we only tested fairly high frame rates (30 and 60 fps), which is evident in scores where fluidity MOS drops below 3 only in one scenario. The difference in correlation also indicates that participants made a clear distinction between rating fluidity and graphics quality. On the other hand, we tested for correlation between fluidity and graphics quality ($r_s=0.67, p<0.01$), and while we expected there to be no correlation, or for it to be negative (given that increased frame rate lowers the number of bits assigned per pixel), a moderate positive correlation was found.
+
+\subsection{Willingness to continue using the drone piloting simulator}
+
+In addition to quality ratings, we report on participants' willingness to continue using the drone piloting simulator, reported at the end of the test session (Fig.~\ref{fig:willingness}). The results are in line with conclusions based on MOS scores. In all test cases with lowest resolution (400x300 px), less than 30\% of participants reported willing to continue using the service, which is expected based on low QoE scores. Interestingly, at a bitrate of 1 Mbps and resolution of 800x600 px, 43\% for 60 fps and 36\% for 30 fps of users were willing to continue using the simulator. Only the best case scenario (1280x960 px, 60 fps, 8 Mbps) resulted in all participants willing to continue, with other highly rated scenarios resulting in high percentages. A slight drop in willingness to continue in the high-quality scenarios (e.g., 1280x960 px at both 30 and 60 fps, and 3 and 8 Mbps) could be explained by the onset of simulator sickness symptoms or lack of a specific task, other than free flight, to keep the participant engaged. Another interesting observation is that willingness to continue dramatically increases when the MOS for overall QoE is above 3.5.
+
+\begin{figure}[b]
+\centering
+\includegraphics[width=0.9\columnwidth]{img/willingness.png}
+\vspace{-2mm}
+\caption{Willingness to continue using the simulator}
+\label{fig:willingness}
+\end{figure}
+
+\subsection{Simulator sickness symptoms}
+
+The distribution of simulator sickness symptoms, reported by participants by filling out the SSQ, is given in Fig.~\ref{fig:symptoms}. We observed several mild and moderate symptoms, and only two experienced severe symptoms, but finished the procedure. Two participants that had to abruptly end the testing experienced severe symptoms, especially nausea and stomach awareness (their ratings are not portrayed in the figure). We note that each test scenario lasted 90 seconds, with a total of 18 scenarios, meaning that participants wore the FPV goggles for approximately 27 minutes. Given that an average VR session has been reported to last around 32 minutes~\cite{steamVR2020}, the duration in using an HMD alone was not expected to impact increased simulator sickness symptoms significantly. We attribute the occurrence of symptoms to the nature of the drone piloting activity with FPV goggles for reasons already mentioned in related work~\cite{wu2017fly}. We again note that the goggles did not support head tracking, meaning that head movement did not translate into camera movement, which is a factor that can strongly impact simulator sickness. Another potentially important aspect regarding the session length is related to the drone battery life. Choi et al.~\cite{choi2016automatic} note that conventional UAVs need to be recharged or have their battery replaced every 20-30 min, meaning that smaller drones have even lower battery time. This may imply that uninterrupted FPV sessions might be shorter than in our study, not allowing motion sickness symptoms and discomfort to manifest themselves fully.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{img/symptoms.png}
+\vspace{-5mm}
+\caption{Simulator sickness symptoms distribution}
+\label{fig:symptoms}
+\end{figure}
+
+79\% of participants reported at least a mild general discomfort, and 64\% reported mild to severe eye strain. Additionally, 50\% reported mild to severe symptoms of nausea, the fullness of the head, and difficulty concentrating. This shows that simulator sickness aspects should not be ignored in these kinds of studies as they can significantly impact QoE. Moreover, these results suggest that further analysis of the correlation between QoE score and simulator sickness symptoms is recommended.
+
+\vspace{\baselineskip}
+\section{Conclusions and future work}\label{sec:conclusions}
+
+In this paper, we present the results of a user study evaluating the QoE of an FPV-based drone piloting system in terms of video quality. We devised a laboratory setup to simulate remote drone control utilizing a cloud gaming technology using Steam's Remote Play feature with the addition of FPV goggles as an output display. Scenarios involving multiple resolutions, bitrates, and frame rates were tested to obtain insights into the impact of encoding parameters on user ratings of overall QoE, fluidity of the virtual world, and perceived graphics quality. Results indicate a significant impact of video encoding parameters on perceived QoE. Additionally, we collected user reports on their willingness to continue using the drone simulator for each test scenario, with data showing a significant drop off of willing users in test cases where the MOS for overall QoE was below 3.5. Furthermore, we gathered user reports on simulator sickness symptoms developed during the use of the FPV drone simulator. Several moderate to severe symptoms occurred, with 2 participants dropping out of the test because of severe symptoms. Our conclusions can be summarized as follows:
+\begin{itemize}
+\item Resolution strongly affects perceived graphics quality. Resolutions of 800x600 px and higher were found to increase overall QoE for tested moderate (3 Mbps) and high bitrates (8 Mbps).
+\item Frame rate manipulation between 30 and 60 fps did not significantly impact graphics quality but can contribute to its increase on very low bitrates.
+\item Users were more likely to stop using the simulator if poor graphics quality is manifested, while fluidity had a lower impact on willingness to continue using the simulator.
+\item Simulator sickness is a key issue to be addressed in FPV systems, as symptoms may cause degradation in QoE and affect user study outcomes. The most frequently reported symptoms include general discomfort, eyestrain, fullness of head, difficulty concentrating, and nausea.
+\end{itemize}
+
+Concerning study limitations, we note that only a free flight task was used. Assigning a more challenging task (e.g., racing, avoiding obstacles) in future studies might improve participant engagement. Moreover, the simulator only featured fully manual drone control, which may not be suitable for participants with no prior experience in piloting an aerial vehicle (in future studies, adding a more "arcade" style of controls may be an option). The test duration may have impacted QoE scores and increased the possibility of manifestation of more severe simulator sickness symptoms. Finally, the number of participants was limited and should be extended in future studies. Nevertheless, the study results provide valuable insights and initial mapping of the tested encoding influence factors on various QoE features and overall QoE.
+
+In our ongoing and future work, we plan to study the impact of latency and packet loss before continuing with tests involving the piloting of real drones via wireless networks. We also aim to investigate frame rate levels below 30 fps for optimization, as well as the manipulation of additional video encoding parameters for very low bandwidth levels. Finally, in addition to conducting a more extensive scale user study, we plan to consider human factors and involve participants who are highly experienced in piloting aerial vehicles.
+
+\section*{Acknowledgment}
+
+This work has been supported in part by the project KK.01.2.1.02.0054 Razvoj uredaja za prijenos video signala ultra niske latencije (Development of ultra low latency video signal transmission device), financed by the EU from the European Regional Development Fund, and by the Croatian Science Foundation under the project Modeling and Monitoring QoE for Immersive 5G-Enabled Multimedia Services (Q-MERSIVE), grant number IP-2019-04-9793.
+
+\bibliographystyle{bib/IEEEtran}
+\bibliography{bib/bibliography}
+
+\end{document}
